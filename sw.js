@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '20261208g';
+const BUILD = '20261208p';
 const CORE_CACHE  = 'sz9h-core-'  + BUILD;
 const DATA_CACHE  = 'sz9h-data-'  + BUILD;
 const IMG_CACHE   = 'sz9h-img-'   + BUILD;
@@ -78,12 +78,14 @@ function warm(alsoExpl) {
   return _warming;
 }
 
-/* 去掉查询串，用于缓存匹配。
-   页面为了刷版本会带 ?v=xxx，但预缓存的是不带参的路径，
-   不归一化就会永远命中不了缓存、白下载。 */
+/* 缓存键：保留 ?v= 但只保留版本参数。
+   原实现把查询串整个丢掉，导致 data/meta.js?v=旧 和 ?v=新 命中同一条缓存，
+   升版本号也不生效（这正是「改了代码线上不变」的根因）。
+   现在版本变了就是新 key，旧缓存自然失效；未带版本时退化为不带参路径。 */
 function normReq(req){
   const u=new URL(req.url);
-  u.search='';
+  const v = u.searchParams.get('v');
+  u.search = v ? '?v=' + v : '';
   return new Request(u.toString(),{method:'GET'});
 }
 
@@ -103,20 +105,21 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const kind = kindOf(req.url);
 
-  /* ① 页面导航：stale-while-revalidate
-     先给缓存（秒开），同时后台拉新版；下次打开就是新内容。
-     这样第二次打开不再等网络往返。 */
+  /* ① 页面导航：network-first，断网才回缓存
+     原先是 stale-while-revalidate（先给旧 HTML），
+     结果是每次改版用户都要「打开两次」才看到新版，容易误以为没修好。
+     在线时永远拿最新 HTML，离线/超时才用缓存兜底。 */
   if (kind === 'nav') {
     e.respondWith((async () => {
       const c = await caches.open(CORE_CACHE);
-      const cached = (await c.match('./index.html')) || (await c.match('./'));
-      const net = fetch(req).then(f => {
-        if (f && f.ok) c.put('./index.html', f.clone()).catch(() => {});
-        return f;
-      }).catch(() => null);
-      if (cached) { net.catch(() => {}); return cached; }   // 有缓存立回
-      const fresh = await net;
-      return fresh || Response.error();
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) c.put('./index.html', fresh.clone()).catch(() => {});
+        return fresh;
+      } catch (err) {
+        const cached = (await c.match('./index.html')) || (await c.match('./'));
+        return cached || Response.error();
+      }
     })());
     return;
   }

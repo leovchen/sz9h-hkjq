@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>九上世界史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261208g" defer></script>
+<script src="data/meta.js?v=20261208p" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -635,6 +635,17 @@ footer b{color:var(--ink2)}
 .hero .cw{height:auto!important}
 .hero .cw .coverimg{height:auto!important;max-height:none!important;aspect-ratio:360/508;
   object-fit:contain!important}
+
+/* 继续练习条：单独成行，手机上不作窄列 */
+#resumeBar{display:block;clear:both}
+#resumeBar .mode.wide{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  text-align:left;word-break:break-word}
+@media(max-width:620px){
+  #resumeBar{margin:14px 0 0}
+  #resumeBar .mode.wide h3{font-size:15px;line-height:1.4}
+  #resumeBar .mode.wide p,#resumeBar .mode.wide .mt i{font-size:12.5px;line-height:1.6;
+    white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -674,7 +685,7 @@ footer b{color:var(--ink2)}
     <div class="hero-main">
       <div class="tags">
         <span class="tg red" id="heroTag">期末冲刺</span>
-        <span class="tg out">深圳 22 所名校 · 8 区统考 · 广东 11 市</span>
+        <span class="tg out">深圳 27 所校卷 · 7 区统考 · 广东 9 市</span>
       </div>
       <h1><span class="ln">一题一屏，<span class="nw">提交即判分</span></span><span class="ln">九上世界史<em>全考点</em></span></h1>
       <p class="sub">覆盖 2023—2027 学年深圳各区及名校联考真题的选择题：按单元、课时、考点逐题练习，即时对错反馈、完整解析、错题自动收录。</p>
@@ -718,7 +729,7 @@ footer b{color:var(--ink2)}
         <span class="ser">03</span><span class="idx">考前冲刺</span>
         <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M9 3v11M6 6l3-3 3 3"/><path d="M4 17c0-4 2-7 5-7s5 3 5 7"/></svg>高频冲刺</h3>
         <p>只练考得最多的 10 个考点，把必考内容先拿稳。</p>
-        <div class="mt"><i>TOP 10 考点</i><i>约 200 题</i></div>
+        <div class="mt"><i>TOP 10 考点</i><i>共 200 题</i></div>
         <span class="go">开始练习 →</span>
       </button>
       <button class="mode" onclick="openPaperList()">
@@ -731,8 +742,8 @@ footer b{color:var(--ink2)}
       <button class="mode" onclick="openSchoolList()">
         <span class="ser">05</span><span class="idx">名校加持</span>
         <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-5"/></svg>名校真题</h3>
-        <p>只看深圳名校校卷：实验、深中、高级、宝中、百合外国语……</p>
-        <div class="mt"><i id="m5s">0 所</i><i>含 8 区统考</i></div>
+        <p>只看深圳校卷：实验、高级、红岭、翠园、宝安中学、南山外国语……</p>
+        <div class="mt"><i id="m5s">0 所</i><i id="m5d">含 0 区统考</i></div>
         <span class="go">开始练习 →</span>
       </button>
       <button class="mode" onclick="openCityList()">
@@ -817,12 +828,12 @@ footer b{color:var(--ink2)}
     <div class="g3" id="schoolAll"></div>
   </div>
   <div class="sec">
-    <div class="sh"><span class="sn">02</span><h2>各区统考卷</h2><span class="rt">按区归集</span></div>
+    <div class="sh"><span class="sn">02</span><h2>各区统考卷</h2><span class="rt" id="districtTotal"></span></div>
     <div class="g3" id="districtAll"></div>
   </div>
   <div class="sec">
-    <div class="sh"><span class="sn">03</span><h2>全市统考卷</h2><span class="rt">深圳市级命题</span></div>
-    <div class="g3" id="cityAll"></div>
+    <div class="sh"><span class="sn">03</span><h2>全市统考与多校联考</h2><span class="rt" id="cityExamTotal"></span></div>
+    <div class="g3" id="cityExamAll"></div>
   </div>
 </div>
 
@@ -908,7 +919,7 @@ footer b{color:var(--ink2)}
 
 <script>
 /* ================= 数据与状态 ================= */
-let Q=[],BY_ID={},POINTS={},PAPERS={},SCHOOLS={},CITIES={},LESSONS={},UNITS={};
+let Q=[],BY_ID={},POINTS={},PAPERS={},SCHOOLS={},SZ_SCHOOLS={},CITIES={},LESSONS={},UNITS={};
 const LS={get(k,d){try{const v=localStorage.getItem('sz9h_'+k);return v?JSON.parse(v):d}catch(e){return d}},
           set(k,v){try{localStorage.setItem('sz9h_'+k,JSON.stringify(v))}catch(e){}}};
 let HISTORY=['home'];
@@ -1016,7 +1027,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261208g');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261208p');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1024,7 +1035,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261208g','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261208p','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1079,7 +1090,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261208g').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261208p').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1102,7 +1113,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261208g','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261208p','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1114,7 +1125,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261208g','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261208p','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1174,10 +1185,15 @@ function renderMeta(){
   if($('m1p'))$('m1p').textContent=m.points+' 考点';
   if($('m2q'))$('m2q').textContent=m.total+' 题';
   if($('m4p'))$('m4p').textContent=m.papers+' 套';
-  if($('m5s'))$('m5s').textContent=m.schools+' 所';
+  if($('m5s')){
+    const cnt=m.szSchoolCount||{};
+    const n=Object.keys(cnt).filter(k=>!/统考$/.test(k)&&!/联考$/.test(k)).length;
+    $('m5s').textContent=(n||m.szSchools||0)+' 所';
+  }
   if($('m7q'))$('m7q').textContent=m.total+' 题';
-  if($('m5c'))$('m5c').textContent=Object.keys(m.cityCount||{}).length+' 市';
-  if($('m5cq'))$('m5cq').textContent=Object.values(m.cityCount||{}).reduce((a,b)=>a+b,0)+' 题';
+  if($('m5c'))$('m5c').textContent=(m.outCities||Object.keys(m.outCityCount||{}).length)+' 市';
+  if($('m5cq'))$('m5cq').textContent=(m.outQuestions||0)+' 题';
+  if($('m5d'))$('m5d').textContent='含 '+(m.szDistricts||0)+' 区统考';
   if($('m6w'))$('m6w').textContent=Object.keys(LS.get('wrong',{})).length+' 题';
   /* 首屏只要顶部统计 + 单元/名校骨架；重活（题库预览、技巧全文、HUD）推迟到画完再做 */
   renderMetaUnits();renderMetaRanks();renderMetaSchools();
@@ -1225,12 +1241,15 @@ function renderMetaRanks(){
 }
 function renderMetaSchools(){
   const m=window.QMETA;if(!m||!$('schoolGrid'))return;
-  const F=['深圳实验学校','宝安中学','深圳高级中学','南山第二外国语','南山外国语','福田外国语','百合外国语','龙岗华附','新安中学','石岩公学','海湾中学','太子湾学校'];
-  const all=Object.keys(m.schoolCount||{}).filter(s=>!s.includes('统考'));
-  const list=F.filter(s=>all.includes(s)).slice(0,12);
-  all.sort((a,b)=>m.schoolCount[b]-m.schoolCount[a]).forEach(s=>{if(list.length<12&&!list.includes(s))list.push(s)});
+  // 只用深圳校卷口径，避免把广州、佛山的学校排进「深圳名校」
+  const cnt=m.szSchoolCount||{};
+  // 区统考单独成块（页面下方已有「各区统考卷」），这里只放校卷与联考
+  // 市级统考、多校联考归入下方「各区统考卷」，名校格只放具体学校
+  const isDist=s=>/统考$/.test(s)||/联考$/.test(s);
+  const all=Object.keys(cnt).filter(s=>!isDist(s));
+  const list=all.sort((a,b)=>cnt[b]-cnt[a]).slice(0,12);
   $('schoolGrid').innerHTML=list.map(s=>
-    '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+m.schoolCount[s]+' 题</span></button>').join('');
+    '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+cnt[s]+' 题</span></button>').join('');
 }
 
 /* 增量建索引：每加载一个单元的核心索引就调一次 */
@@ -1239,6 +1258,8 @@ function indexOne(q){
   POINTS[q.point].papers.add(q.paper);
   (PAPERS[q.paper]=PAPERS[q.paper]||{name:q.paper,year:q.year,stage:q.stage,school:q.school,city:q.city,ids:[]}).ids.push(q.id);
   if(q.school)SCHOOLS[q.school]=(SCHOOLS[q.school]||0)+1;
+  // 名校页只看深圳：外地学校如果混进 SCHOOLS，会排进「深圳名校」列表
+  if(q.school&&q.city==='深圳')SZ_SCHOOLS[q.school]=(SZ_SCHOOLS[q.school]||0)+1;
   if(q.city&&q.city!=='深圳')CITIES[q.city]=(CITIES[q.city]||0)+1;
   (LESSONS[q.lesson]=LESSONS[q.lesson]||{n:q.lesson,name:q.lessonName,unit:q.unit,ids:[],points:new Set()});
   LESSONS[q.lesson].ids.push(q.id);LESSONS[q.lesson].points.add(q.point);
@@ -1261,15 +1282,18 @@ function init(){
 function renderResumeBar(){
   let host=$('resumeBar');
   if(!host){
-    /* 插在首屏 CTA 之后：用 flex 容器包裹，不破坏既有 DOM 结构 */
-    const main=document.querySelector('#page-home .wrap')||document.querySelector('#page-home');
-    if(!main)return;
+    /* 必须插在 .hero 之外：手机上 .hero 是两列 grid，
+       插进 .hero-main 会被挤成第三列窄条，把正文压成一条细缝。 */
     host=document.createElement('div');
     host.id='resumeBar';
-    host.style.cssText='margin:14px 0 0';
-    const cta=main.querySelector('.cta,.heroAct');
-    if(cta&&cta.parentNode) cta.parentNode.insertBefore(host,cta.nextSibling);
-    else main.insertBefore(host,main.firstChild);
+    host.style.cssText='margin:16px 0 0';
+    const hero=document.querySelector('#page-home .hero');
+    const sec=document.querySelector('#page-home .sec');
+    const main=document.querySelector('#page-home');
+    if(hero&&hero.parentNode) hero.parentNode.insertBefore(host,hero.nextSibling);
+    else if(sec&&sec.parentNode) sec.parentNode.insertBefore(host,sec);
+    else if(main) main.insertBefore(host,main.firstChild);
+    else return;
   }
   const s=readSess();
   if(!s||!s.ids||!s.ids.length){ host.innerHTML=''; host.style.display='none'; return; }
@@ -2128,16 +2152,28 @@ function renderPointList(u){
 async function openSchoolList(){ await ensureIndex(); openSchoolList2(); }
 function openSchoolList2(){
   go('schools');
-  const all=Object.keys(SCHOOLS).filter(s=>!s.includes('统考')).sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]);
-  $('schoolTotal').textContent=all.length+' 所 · '+Q.filter(q=>q.school&&!q.school.includes('统考')).length+' 题';
-  $('schoolAll').innerHTML=all.map(s=>{
-    const ps=Object.values(PAPERS).filter(p=>p.school===s).length;
-    return '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题 · '+ps+' 套</span></button>';
-  }).join('');
-  const ds=Object.keys(SCHOOLS).filter(s=>s.includes('统考')&&s!=='深圳市统考卷').sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]);
-  $('districtAll').innerHTML=ds.map(s=>'<button class="tile dim" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题</span></button>').join('')||'<p style="color:var(--ink4);font-size:12px">暂无</p>';
-  const cs=Object.keys(SCHOOLS).filter(s=>s==='深圳市统考卷');
-  $('cityAll').innerHTML=cs.map(s=>'<button class="tile dim" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题</span></button>').join('')||'<p style="color:var(--ink4);font-size:12px">暂无</p>';
+  const isDist=s=>/统考$/.test(s)&&/区/.test(s);       // 区统考
+  const isCity=s=>/统考$/.test(s)&&!/区/.test(s);      // 市统考
+  const isJoint=s=>/联考$/.test(s);                    // 多校联考
+  const names=Object.keys(SZ_SCHOOLS);
+  const schools=names.filter(s=>!isDist(s)&&!isCity(s)&&!isJoint(s))
+                      .sort((a,b)=>SZ_SCHOOLS[b]-SZ_SCHOOLS[a]);
+  const dists=names.filter(isDist).sort((a,b)=>SZ_SCHOOLS[b]-SZ_SCHOOLS[a]);
+  const joints=names.filter(isJoint).sort((a,b)=>SZ_SCHOOLS[b]-SZ_SCHOOLS[a]);
+  const citys=names.filter(isCity).sort((a,b)=>SZ_SCHOOLS[b]-SZ_SCHOOLS[a]);
+  const cnt=arr=>arr.reduce((a,s)=>a+SZ_SCHOOLS[s],0);
+
+  $('schoolTotal').textContent=schools.length+' 所 · '+cnt(schools)+' 题';
+  const card=(s,cls)=>'<button class="tile '+(cls||'')+'" onclick="startSchool(\''+esc(s)+'\')">'+
+    '<b>'+esc(s)+'</b><span>'+SZ_SCHOOLS[s]+' 题</span></button>';
+  $('schoolAll').innerHTML=schools.map(s=>card(s)).join('')||
+    '<p class="noimg">暂无校卷</p>';
+  const t1=$('districtTotal'); if(t1)t1.textContent=dists.length+' 个区 · '+cnt(dists)+' 题';
+  $('districtAll').innerHTML=dists.map(s=>card(s,'dim')).join('')||'<p class="noimg">暂无</p>';
+  const t2=$('cityExamTotal'); if(t2)t2.textContent=(citys.length+joints.length)+' 类 · '+
+    cnt(citys.concat(joints))+' 题';
+  $('cityExamAll').innerHTML=citys.concat(joints).map(s=>card(s,'dim')).join('')||
+    '<p class="noimg">暂无</p>';
 }
 async function openCityList(){ await ensureIndex(); openCityList2(); }
 function openCityList2(){
