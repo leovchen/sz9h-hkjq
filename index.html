@@ -1,15 +1,40 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+window.__CDN_BASE="https://fastly.jsdelivr.net/gh/leovchen/sz9h-hkjq@main/";
+window.__IMG_BASE="https://gcore.jsdelivr.net/gh/leovchen/sz9h-hkjq@main/";
+window.__VDATA="20261215a";
+window.cdnUrl=function(rel){
+  if(location.protocol==="https:" && window.__CDN_BASE && /^data\//.test(rel))
+    return window.__CDN_BASE+rel+(rel.indexOf("?")<0?"?v="+window.__VDATA:"");
+  return rel;
+};
+window.imgUrl=function(u){
+  if(location.protocol==="https:" && window.__IMG_BASE && /^images\//.test(u))
+    return window.__IMG_BASE+u;
+  return u;
+};
+/* gcore 抖动时回退同源，避免图片整片挂掉 */
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t && t.tagName==="IMG" && t.src && t.src.indexOf("gcore.jsdelivr")>=0){
+    var m=(t.getAttribute("src")||"").match(/(images\/[^?]+)/);
+    if(m) t.src=m[1];
+  }
+},true);
+</script>
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-06-h">
+<meta name="build" content="20261215a">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>九上世界史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261208y" defer></script>
+<script>window.QMETA={"total":1296,"papers":82,"points":71,"schools":68,"lessons":{"5":117,"11":49,"6":91,"2":65,"4":42,"7":107,"9":26,"10":44,"13":106,"3":62,"8":52,"14":58,"1":16,"15":64,"19":112,"20":53,"16":61,"18":76,"17":64,"21":20,"12":11},"lessonNames":{"5":"古代希腊","11":"阿拉伯帝国","6":"古代罗马","2":"古代两河流域","4":"古代印度","7":"法兰克王国和西欧封建制度","9":"拜占庭帝国","10":"封建时代的日本","13":"西欧经济社会发展与文艺复兴运动","3":"古代埃及","8":"西欧的城市和大学","14":"探寻新航路","1":"从原始社会到奴隶社会","15":"早期殖民掠夺","19":"第一次工业革命","20":"马克思主义的诞生","16":"英国资产阶级革命","18":"法国大革命和拿破仑帝国","17":"美国的独立","21":"第一国际和巴黎公社","12":"中古时期的非洲和美洲"},"chunks":4,"exchunks":18,"cityCount":{"深圳":818,"广州":103,"佛山":99,"汕头":80,"茂名":69,"惠州":41,"江门":30,"珠海":26,"揭阳":21,"潮州":9},"outCityCount":{"广州":103,"佛山":99,"汕头":80,"茂名":69,"惠州":41,"江门":30,"珠海":26,"揭阳":21,"潮州":9},"schoolCount":{"宏扬学校":63,"深圳高级中学":41,"龙岗区统考":38,"佛山市统考":36,"盐田区外国语学校":34,"西乡中学":33,"深圳市统考":33,"南山区统考":32,"翠园初级中学":31,"深圳实验学校":30,"江门市统考":30,"三水区十一校联考":27,"陈店镇公办校联考":27,"金平区统考":27,"司马浦镇联考":26,"香洲区统考":26,"龙华紫金实验学校":25,"茂名市统考":25,"惠城区统考":25,"番禺区统考":24,"广州第八十六中学":23,"化州市统考":23,"南山外国语（集团）滨海学校":21,"佛山部分学校联考":21,"真理中学":21,"茂南区统考":21,"龙华区统考":17,"荔湾区统考":17,"白石洲学校":17,"观澜第二中学教育集团":17,"南山外国语（集团）":17,"福田区多校联考":17,"二十校联考":16,"宝安中学集团":16,"华南师范大学附属中学":16,"龙岗区华附集团联考":16,"惠州市统考":16,"丽湖学校":16,"学府中学":16,"麒麟中学":16,"光明区部分学校联考":16,"深圳湾学校":16,"创新实验学校":16,"龙岗区部分校联考":16,"黄埔区86集团":15,"深圳多校联考":15,"红山中学附属学校":15,"南海区统考":15,"宝安区统考":15,"航城学校":14,"西乡十几校联考":14,"罗湖区多校联考":14,"坪山区统考":13,"红岭中学":13,"丹堤实验学校":13,"为明双语实验学校":12,"桃源居中澳实验学校":11,"光明区统考":9,"城基初级中学":9,"深圳开学摸底联考":8,"深圳实验学校中学部":8,"新华中学教育集团":8,"广州大学附属中学":8,"南山为明学校":5,"坪山区两校联考":2,"福田区统考":1,"德琳学校":1,"深圳开学学情自测":1},"szSchoolCount":{"宏扬学校":63,"深圳高级中学":41,"龙岗区统考":38,"盐田区外国语学校":34,"西乡中学":33,"深圳市统考":33,"南山区统考":32,"翠园初级中学":31,"深圳实验学校":30,"龙华紫金实验学校":25,"南山外国语（集团）滨海学校":21,"龙华区统考":17,"白石洲学校":17,"观澜第二中学教育集团":17,"南山外国语（集团）":17,"福田区多校联考":17,"二十校联考":16,"宝安中学集团":16,"龙岗区华附集团联考":16,"丽湖学校":16,"学府中学":16,"麒麟中学":16,"光明区部分学校联考":16,"深圳湾学校":16,"创新实验学校":16,"龙岗区部分校联考":16,"深圳多校联考":15,"红山中学附属学校":15,"宝安区统考":15,"航城学校":14,"西乡十几校联考":14,"罗湖区多校联考":14,"坪山区统考":13,"红岭中学":13,"丹堤实验学校":13,"为明双语实验学校":12,"桃源居中澳实验学校":11,"光明区统考":9,"深圳开学摸底联考":8,"深圳实验学校中学部":8,"新华中学教育集团":8,"南山为明学校":5,"坪山区两校联考":2,"福田区统考":1,"德琳学校":1,"深圳开学学情自测":1},"districtCount":{"南山区":205,"龙岗区":134,"龙华区":111,"宝安区":104,"福田区":72,"罗湖区":45,"盐田区":34,"光明区":25,"坪山区":15},"stageCount":{"期中":483,"月考":429,"期末":372,"开学考":12},"yearCount":{"2023-2024":17,"2024-2025":282,"2025-2026":657,"2026-2027":340},"pointCount":{"文艺复兴与人文主义":62,"西欧庄园与庄园法庭":60,"马克思主义的诞生与《共产党宣言》":46,"瓦特改良蒸汽机":44,"租地农场与手工工场":39,"《汉谟拉比法典》":37,"大化改新":37,"雅典民主政治":36,"新航路开辟的背景与条件":35,"亚历山大东征":33,"拿破仑帝国与《拿破仑法典》":33,"尼罗河与古代埃及文明":32,"城市争取自治与市民阶层":31,"罗马帝国与元首制":30,"封君封臣制度":30,"1787年宪法与三权分立":30,"珍妮机与棉纺织技术革新":30,"阿拉伯帝国的扩张":28,"种姓制度":28,"古代两河流域文明的兴起":28,"《权利法案》与君主立宪制":28,"三角贸易":28,"希腊城邦与小国寡民":26,"工业革命的影响":26,"葡萄牙与西班牙的殖民掠夺":26,"金字塔与法老的专制统治":23,"法国旧制度与启蒙运动":23,"中世纪大学的兴起":20,"法国大革命进程":20,"罗马法与传统":19,"罗马共和国与平民斗争":19,"英国资产阶级革命进程":19,"古代希腊的文化成就":18,"迪亚士、达·伽马、哥伦布、麦哲伦":16,"阿拉伯文化成就":13,"法兰克王国与克洛维":13,"华盛顿与独立战争的性质":13,"拜占庭帝国的兴衰":12,"基督教的产生":12,"人类的形成与原始社会":12,"英属北美殖民地与独立战争爆发":12,"交通运输变革":12,"英国议会传统与王权冲突":11,"英国殖民扩张与殖民影响":10,"巴黎公社":10,"《独立宣言》与美国独立":9,"印度河流域文明":8,"伊斯兰教的创立与半岛统一":8,"玛雅、阿兹特克与印加文明":8,"古代埃及的文化成就":7,"新航路开辟的影响":7,"马克思主义的影响":7,"拜占庭文化的传承":7,"查士丁尼与《查士丁尼法典》":7,"佛教的创立与传播":6,"罗马的扩张与布匿战争":6,"第一国际":6,"文艺复兴的实质与影响":5,"罗马文化成就":5,"斯巴达与希腊城邦政治":4,"《国际歌》与鲍狄埃":4,"幕府统治与武士":3,"大和政权与日本统一":3,"基督教会在西欧的地位":3,"英国革命的意义":3,"原始社会解体与国家的产生":3,"西非的加纳、马里与桑海":3,"查理曼与什一税":1,"古代朝鲜与文化交流":1,"西欧城市的复兴":1,"农业和畜牧业的起源":1},"szSchools":39,"szDistricts":7,"szTotal":46,"outCities":9,"outQuestions":478,"szQuestions":818};</script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -702,7 +727,16 @@ footer b{color:var(--ink2)}
       </div>
     </div>
     <div class="cw">
-      <img class="coverimg" src="images/pep_cover_9a.webp" alt="2024 版《世界历史》九年级上册封面" width="360" height="508" decoding="async" fetchpriority="high">
+      <img class="coverimg" src="images/pep_cover_9a.webp" onerror="this.onerror=null;this.src='images/pep_cover_9a.webp'" alt="2024 版《世界历史》九年级上册封面" width="360" height="508" decoding="async" fetchpriority="high">
+      <script>/* 封面运行时升级到 CDN：HTML 保持同源（本地 http 调试不依赖外网），
+         https 下才切 gcore；CDN 失败由上面 onerror 回退同源。 */
+      (function(){
+        var img=document.currentScript.previousElementSibling;
+        if(!img||!img.classList.contains('coverimg'))return;
+        if(location.protocol!=='https:'||!window.imgUrl)return;
+        var u=window.imgUrl('images/pep_cover_9a.webp');
+        if(u&&u!==img.getAttribute('src'))img.src=u;
+      })();</script>
       <div class="cap"><b>2024 版《世界历史》九年级上册</b><span>7 单元 22 课 · 九上全册</span></div>
     </div>
   </div>
@@ -927,8 +961,10 @@ const $=id=>document.getElementById(id);
 /* 图片路径兜底：无前缀自动补 images/，相对路径保持 */
 function imgSrc(p){
   if(!p)return '';
-  if(/^(images\/|https?:|data:)/.test(p))return p;
-  return 'images/'+p.split('/').pop();
+  var rel;
+  if(/^(images\/|https?:|data:)/.test(p)) rel=p;
+  else rel='images/'+p.split('/').pop();
+  return window.imgUrl?window.imgUrl(rel):rel;
 }
 const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const UN=['','第一单元 文明的产生和古代亚非文明','第二单元 古代欧洲文明','第三单元 封建时代的欧洲','第四单元 中古时期的亚洲、非洲和美洲','第五单元 走向近代','第六单元 资本主义制度的初步确立','第七单元 第一次工业革命和马克思主义的诞生'];
@@ -1001,33 +1037,46 @@ function unitOf(lesson){
   return L2U[+lesson||0]||0;
 }
 
-function loadScript(url){
+function loadScript(url,tries){
+  tries=tries||0;
   return new Promise((res,rej)=>{
     const sc=document.createElement('script');
-    sc.src=url;
+    // 首次走境内 CDN，失败重试回退同源（CDN 抖动不至于把站打挂）
+    var use=url;
+    if(tries===0 && window.cdnUrl && /^data\//.test(url)) use=cdnUrl(url);
+    else if(tries>0) use=url+(url.indexOf('?')<0?'?r='+tries:'&r='+tries);
+    sc.src=use;
+    sc.onerror=function(){
+      if(tries<2){ res(loadScript(url,tries+1)); }
+      else rej(new Error('load fail '+url));
+    };
     sc.onload=()=>res();
-    sc.onerror=()=>rej(new Error('load fail '+url));
     document.head.appendChild(sc);
   });
 }
 /* 用 fetch+Function 拉取并校验数据片：断网/网关 HTML 能给出可识别错误，
    而不是让浏览器报 "Unexpected token '<'"。普通脚本仍走 <script>。 */
-async function fetchJS(url,globalName){
+async function fetchJS(url,globalName,tries){
+  tries=tries||0;
+  var use=url;
+  if(tries===0 && window.cdnUrl && /^data\//.test(url)) use=cdnUrl(url);
+  else if(tries>0) use=url+(url.indexOf('?')<0?'?r='+tries:'&r='+tries);
   try{
-    const r=await fetch(url,{cache:'force-cache'});
+    const r=await fetch(use,{cache:'force-cache'});
     if(!r.ok) throw new Error(r.status+' '+url);
     const t=await r.text();
     if(!t || /^\s*</.test(t)) throw new Error('bad payload '+url);
     (new Function(t))();
   }catch(e){
     if(window[globalName]) return;      // 已缓存过就当成功
+    if(tries<2) return fetchJS(url,globalName,tries+1);
     throw e;
   }
 }
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261208y');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261215a');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1035,7 +1084,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261208y','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261215a','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1090,7 +1139,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261208y').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261215a').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1113,7 +1162,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261208y','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261215a','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1125,7 +1174,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261208y','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261215a','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
