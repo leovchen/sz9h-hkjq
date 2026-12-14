@@ -1047,7 +1047,10 @@ function loadScript(url,tries){
     else if(tries>0) use=url+(url.indexOf('?')<0?'?r='+tries:'&r='+tries);
     sc.src=use;
     sc.onerror=function(){
-      if(tries<2){ res(loadScript(url,tries+1)); }
+      // 只在「CDN 首次」时回退同源重试一次。
+      // 同源仍失败（文件本就不存在，如遗留的 t*.js）就立即放弃，
+      // 不要把 4 个 404 放大成 12 个。
+      if(tries===0){ res(loadScript(url,1)); }
       else rej(new Error('load fail '+url));
     };
     sc.onload=()=>res();
@@ -1069,7 +1072,10 @@ async function fetchJS(url,globalName,tries){
     (new Function(t))();
   }catch(e){
     if(window[globalName]) return;      // 已缓存过就当成功
-    if(tries<2) return fetchJS(url,globalName,tries+1);
+    // 404 是「文件不存在」，重试无意义 → 直接抛。
+    // 只有网络类失败（CDN 抖动/网关错误）才回退同源重试一次。
+    if(/^404/.test(e.message||'')) throw e;
+    if(tries===0) return fetchJS(url,globalName,1);
     throw e;
   }
 }
